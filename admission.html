@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Apply to Entebbe Academy today. We accept pupils from Baby Class to P.7. Limited spaces available — submit your admission enquiry online.">
+<meta name="keywords" content="Entebbe Academy, primary school Entebbe, best school Uganda, Baby Class, nursery school Entebbe, P7 school Wakiso">
+<meta name="author" content="Entebbe Academy">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Entebbe Academy">
+<meta property="og:title" content="Admissions — Entebbe Academy">
+<meta property="og:description" content="Apply to Entebbe Academy. Accepting pupils from Baby Class to P.7. Limited spaces — apply online today.">
+<title>Admission Application — Entebbe Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- EmailJS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+  #apply-main {
+    background: linear-gradient(135deg, var(--blue) 0%, #0f2557 100%);
+    color: white;
+    padding-top: 60px;
+  }
+
+  .apply-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .apply-info .section-label { background: rgba(192,57,43,0.3); color: #FADBD8; }
+  .apply-info .section-title { color: white; }
+  .apply-info .section-sub { color: rgba(255,255,255,0.7); max-width: 380px; }
+
+  .apply-steps { margin-top: 30px; }
+  .step-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+  .step-num { width: 36px; height: 36px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0; color: white; }
+  .step-text strong { display: block; font-size: 14px; margin-bottom: 3px; }
+  .step-text p { font-size: 13px; opacity: 0.7; }
+
+  .info-box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 30px;
+  }
+
+  .info-box h4 { font-size: 14px; margin-bottom: 10px; }
+  .info-box p { font-size: 13px; opacity: 0.75; line-height: 1.7; margin-bottom: 6px; }
+
+  .apply-form-wrap {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    color: var(--text);
+  }
+
+  .apply-form-wrap h3 { font-size: 1.4rem; color: var(--blue); margin-bottom: 6px; }
+  .apply-form-wrap p.form-sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--blue); margin-bottom: 6px; }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--off-white);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--blue-mid);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.25s;
+    margin-top: 6px;
+  }
+
+  .submit-btn:hover { background: var(--red-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(192,57,43,0.4); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .form-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 14px; }
+
+  .success-msg, .error-msg {
+    display: none;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    font-weight: 600;
+    margin-top: 10px;
+  }
+
+  .success-msg { background: #EAFAF1; border: 1px solid #A9DFBF; color: #1E8449; }
+  .error-msg { background: #FDEDEC; border: 1px solid #F5B7B1; color: #922B21; }
+  .success-msg.show, .error-msg.show { display: block; }
+
+  /* FAQ */
+  #faq { background: var(--off-white); }
+
+  .faq-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+
+  .faq-q {
+    padding: 18px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--blue);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .faq-q .faq-icon { transition: transform 0.3s; color: var(--red); font-size: 18px; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  .faq-a {
+    padding: 0 22px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .faq-item.open .faq-a { max-height: 200px; padding: 0 22px 18px; }
+
+  .faq-wrap { max-width: 700px; margin: 0 auto; }
+
+  @media (max-width: 1024px) {
+    .apply-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .form-row { grid-template-columns: 1fr; }
+    .apply-form-wrap { padding: 26px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="index.html" class="logo">
+    <div class="logo-icon">E</div>
+    <div class="logo-text">
+      <strong>Entebbe Academy</strong>
+      <span>Nurturing Minds, Shaping Futures</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="news.html">News &amp; Articles</a></li>
+    <li><a href="admission.html" class="nav-cta active">Apply Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMenu()">Home</a>
+  <a href="about.html" onclick="closeMenu()">About</a>
+  <a href="news.html" onclick="closeMenu()">News &amp; Articles</a>
+  <a href="admission.html" onclick="closeMenu()" style="color: var(--red); font-weight: 600;">Apply Now</a>
+</div>
+
+<!-- APPLY FORM -->
+<section id="apply-main">
+  <div class="apply-grid fade-in">
+    <div class="apply-info">
+      <span class="section-label">Admissions</span>
+      <h2 class="section-title">Start Your Child's Journey With Us</h2>
+      <p class="section-sub">Applications are open for the 2026 academic year. Fill in the form and our admissions team will contact you within 48 hours.</p>
+      <div class="apply-steps">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Submit Application</strong><p>Fill in the online form with your details.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Entrance Assessment</strong><p>Pupil attends a brief assessment at school.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Offer Letter</strong><p>Receive your admission offer and fee details.</p></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-text"><strong>Join Our Family</strong><p>Complete enrollment and begin the journey!</p></div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h4>📞 Prefer to talk to us directly?</h4>
+        <p>Call or WhatsApp us on <strong>0751 906 055</strong></p>
+        <p>Visit us at Kampala Road, Entebbe — Mon–Fri, 7:30am to 5:00pm</p>
+      </div>
+    </div>
+
+    <div class="apply-form-wrap">
+      <h3>Admission Application</h3>
+      <p class="form-sub">Complete the form below — it takes less than 3 minutes.</p>
+      <form id="applyForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="parentName">Parent / Guardian Name *</label>
+            <input type="text" id="parentName" name="parent_name" placeholder="e.g. Sarah Namukasa" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="e.g. 0701 234 567" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="childName">Child's Full Name *</label>
+            <input type="text" id="childName" name="child_name" placeholder="Child's name" required>
+          </div>
+          <div class="form-group">
+            <label for="dob">Date of Birth *</label>
+            <input type="date" id="dob" name="dob" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="level">Applying For *</label>
+            <select id="level" name="level" required>
+              <option value="">Select level...</option>
+              <option>Baby Class</option>
+              <option>Middle Class</option>
+              <option>Top Class</option>
+              <option>Primary 1</option>
+              <option>Primary 2</option>
+              <option>Primary 3</option>
+              <option>Primary 4</option>
+              <option>Primary 5</option>
+              <option>Primary 6</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="term">Intended Start Term *</label>
+            <select id="term" name="term" required>
+              <option value="">Select term...</option>
+              <option>Term 1 – February 2026</option>
+              <option>Term 2 – June 2026</option>
+              <option>Term 3 – September 2026</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Additional Information / Questions</label>
+          <textarea id="message" name="message" placeholder="Any special needs, questions about fees, boarding, etc."></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">Submit Application →</button>
+        <p class="form-note">🔒 Your information is private and secure. We will not share your data.</p>
+      </form>
+      <div class="success-msg" id="successMsg">
+        ✅ Application received! Our admissions team will call you within 48 hours. Thank you!
+      </div>
+      <div class="error-msg" id="errorMsg">
+        ⚠️ Something went wrong sending your application. Please try again or contact us directly on WhatsApp (0751 906 055).
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-header fade-in" style="text-align:center; max-width:600px; margin:0 auto 40px;">
+    <span class="section-label">Common Questions</span>
+    <h2 class="section-title">Admission FAQs</h2>
+  </div>
+  <div class="faq-wrap fade-in">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What documents do I need for admission? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>You'll need your child's birth certificate, two passport-size photos, and a previous school report (if transferring from another school). Immunisation records are also required for Baby Class to P.3.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is there an entrance exam? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>For Primary 2 and above, we conduct a short, friendly assessment to help us place your child in the right class. There is no pass or fail — it simply helps our teachers prepare.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Do you offer boarding for primary pupils? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>Yes, boarding is available for pupils from Primary 4 to Primary 7, with separate dormitories for boys and girls and full-time matron supervision.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How long does the application process take? <span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>After submitting your form, our admissions team contacts you within 48 hours to schedule an assessment. The full process typically takes 3–5 working days.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+        <div style="width:40px;height:40px;background:linear-gradient(135deg,var(--red),var(--blue-mid));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:white;">E</div>
+        <div>
+          <strong style="color:white;font-size:15px;">Entebbe Academy</strong><br>
+          <span style="font-size:11px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;">Est. 2005</span>
+        </div>
+      </div>
+      <p>Nurturing minds and shaping futures in the heart of Entebbe. Quality primary education from Baby Class to P.7.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">t</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="https://wa.me/256751906055" class="social-btn">w</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="news.html">News &amp; Articles</a></li>
+        <li><a href="admission.html">Apply Now</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Programmes</h4>
+      <ul>
+        <li><a href="about.html">Baby Class &amp; Nursery</a></li>
+        <li><a href="about.html">Lower Primary (P.1–P.3)</a></li>
+        <li><a href="about.html">Upper Primary (P.4–P.7)</a></li>
+        <li><a href="about.html">Boarding Section</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Contact Us</h4>
+      <p>📍 Kampala Road, Entebbe<br>Wakiso District, Uganda</p>
+      <p>📞 0751 906 055</p>
+      <p>✉️ info@entebbeacademy.ug</p>
+      <p>🕗 Mon–Fri: 7:30am – 5:00pm</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Entebbe Academy. All rights reserved.</span>
+    <span>Designe by best sites ug
+    </span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="whatsapp-float">
+  <div class="wa-bubble" id="waBubble">💬 Chat with us on WhatsApp!</div>
+  <div style="position:relative;">
+    <div class="wa-pulse"></div>
+    <a href="https://wa.me/256751906055?text=Hello!%20I'd%20like%20to%20inquire%20about%20admission%20to%20Entebbe%20Academy."
+       class="wa-btn"
+       target="_blank"
+       aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="30" height="30">
+        <path fill="white" d="M4.868 43.303l2.694-9.835a18.97 18.97 0 01-2.54-9.52C5.027 13.616 13.679 5 24.493 5c5.275.002 10.228 2.055 13.946 5.78a19.566 19.566 0 015.768 13.93C44.202 35.126 35.55 43.742 24.736 43.742c-3.154 0-6.249-.79-8.987-2.292L4.868 43.303zm10.47-6.044l.573.34a15.76 15.76 0 008.005 2.18h.007c8.685 0 15.754-7.029 15.757-15.68a15.624 15.624 0 00-4.609-11.14 15.678 15.678 0 00-11.148-4.614c-8.692 0-15.76 7.028-15.763 15.676a15.655 15.655 0 002.376 8.34l.37.589-1.57 5.73 5.002-1.421z"/>
+        <path fill="white" d="M19.095 15.518c-.385-.855-.79-.872-1.155-.888-.298-.014-.641-.013-.984-.013-.342 0-.898.129-1.368.641-.471.514-1.795 1.754-1.795 4.277s1.837 4.963 2.094 5.306c.257.342 3.576 5.707 8.81 7.776 4.357 1.718 5.243 1.376 6.19 1.29.944-.086 3.047-1.245 3.474-2.447.427-1.2.427-2.23.299-2.446-.128-.214-.47-.343-.983-.6-.513-.257-3.047-1.503-3.518-1.674-.47-.171-.812-.257-1.155.257-.342.514-1.324 1.674-1.624 2.017-.3.344-.599.386-1.112.129-.513-.257-2.165-.798-4.127-2.547-1.525-1.36-2.554-3.04-2.854-3.555-.3-.514-.032-.792.225-1.048.231-.23.514-.6.771-.9.257-.3.342-.514.514-.857.171-.342.086-.643-.043-.9-.128-.257-1.12-2.8-1.559-3.817z"/>
+      </svg>
+    </a>
+  </div>
+</div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<script src="script.js"></script>
+<script>
+  /* ============================================
+     MY EMAILJS SETUP
+     ============================================
+    .
+  */
+  const EMAILJS_PUBLIC_KEY  = "nVu2-z5K2HZzHRvLD";
+  const EMAILJS_SERVICE_ID  = "service_ikwieps";
+  const EMAILJS_TEMPLATE_ID = "template_p8njkkf";
+
+  emailjs.init(EMAILJS_PUBLIC_KEY);
+
+  const form = document.getElementById('applyForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const successMsg = document.getElementById('successMsg');
+  const errorMsg = document.getElementById('errorMsg');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errorMsg.classList.remove('show');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form)
+      .then(() => {
+        form.style.display = 'none';
+        successMsg.classList.add('show');
+        successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .catch((err) => {
+        console.error('EmailJS error:', err);
+        errorMsg.classList.add('show');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Application →';
+      });
+  });
+
+  // FAQ accordion
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    document.querySelectorAll('.faq-item').forEach(f => {
+      if (f !== item) f.classList.remove('open');
+    });
+    item.classList.toggle('open');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Stay updated with the latest news, events, achievements, and announcements from Entebbe Academy in Entebbe, Uganda.">
+<meta name="keywords" content="Entebbe Academy, primary school Entebbe, best school Uganda, Baby Class, nursery school Entebbe, P7 school Wakiso">
+<meta name="author" content="Entebbe Academy">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Entebbe Academy">
+<meta property="og:title" content="News & Articles — Entebbe Academy">
+<meta property="og:description" content="Latest news, events, achievements and announcements from Entebbe Academy.">
+<title>News &amp; Articles — Entebbe Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  #news-main { background: var(--off-white); }
+
+  /* Filter bar */
+  .filter-bar {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 44px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    background: white;
+    border: 1.5px solid var(--border);
+    padding: 9px 22px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .filter-btn:hover { border-color: var(--red); color: var(--red); }
+  .filter-btn.active { background: var(--red); border-color: var(--red); color: white; }
+
+  /* News grid */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .news-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    text-decoration: none;
+    color: var(--text);
+    display: block;
+  }
+
+  .news-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+
+  .news-thumb {
+    height: 170px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.6rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    background: #eef6ff;
+  }
+
+  .news-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .news-card:hover .news-thumb img { transform: scale(1.06); }
+
+  .news-tag {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: rgba(255,255,255,0.9);
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  .news-body { padding: 20px; }
+
+  .news-date {
+    font-size: 12px;
+    color: var(--red);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .news-body h3 { font-size: 16px; color: var(--blue); margin-bottom: 8px; line-height: 1.4; font-family: 'DM Sans', sans-serif; font-weight: 600; }
+  .news-body p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .news-readmore { font-size: 13px; color: var(--red); font-weight: 600; margin-top: 12px; display: inline-block; }
+
+  .gb1 { background: linear-gradient(135deg, #1A3A6B, #2563EB); }
+  .gb2 { background: linear-gradient(135deg, #C0392B, #E74C3C); }
+  .gb3 { background: linear-gradient(135deg, #16A085, #1ABC9C); }
+  .gb4 { background: linear-gradient(135deg, #8E44AD, #9B59B6); }
+  .gb5 { background: linear-gradient(135deg, #E67E22, #F39C12); }
+  .gb6 { background: linear-gradient(135deg, #2C3E50, #34495E); }
+
+  @media (max-width: 1024px) {
+    .news-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .news-grid { grid-template-columns: 1fr; }
+    .filter-bar { gap: 8px; }
+    .filter-btn { padding: 8px 16px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="index.html" class="logo">
+    <div class="logo-icon">E</div>
+    <div class="logo-text">
+      <strong>Entebbe Academy</strong>
+      <span>Nurturing Minds, Shaping Futures</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="news.html" class="active">News &amp; Articles</a></li>
+    <li><a href="admission.html" class="nav-cta">Apply Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMenu()">Home</a>
+  <a href="about.html" onclick="closeMenu()">About</a>
+  <a href="news.html" onclick="closeMenu()">News &amp; Articles</a>
+  <a href="admission.html" onclick="closeMenu()" style="color: var(--red); font-weight: 600;">Apply Now</a>
+</div>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <div class="breadcrumb"><a href="index.html">Home</a> / News &amp; Articles</div>
+  <h1>News &amp; Articles</h1>
+  <p>Stay up to date with events, achievements, and announcements from Entebbe Academy.</p>
+</header>
+
+<!-- NEWS MAIN -->
+<section id="news-main">
+  <div class="filter-bar fade-in">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="achievements">Achievements</button>
+    <button class="filter-btn" data-filter="admissions">Admissions</button>
+    <button class="filter-btn" data-filter="events">Events</button>
+    <button class="filter-btn" data-filter="facilities">Facilities</button>
+  </div>
+
+  <div class="news-grid fade-in">
+      <a href="article.html?id=1" class="news-card" data-category="achievements">
+        <div class="news-thumb">
+          <img src="mdd.jpg" alt="Music Festival">
+          <span class="news-tag">Achievements</span>
+        </div>
+        <div class="news-body">
+          <span class="news-date">June 5, 2026</span>
+          <h3>Entebbe Academy Wins Wakiso District Music Festival</h3>
+          <p>Our pupils brought home 4 gold medals at this year's district competition, marking our best performance yet.</p>
+          <span class="news-readmore">Read more →</span>
+        </div>
+      </a>
+
+    <a href="article.html?id=2" class="news-card" data-category="admissions">
+      <div class="news-thumb">
+        <img src="lib.jpg" alt="enrolled">
+        <span class="news-tag">Admissions</span>
+      </div>
+      <div class="news-body">
+        <span class="news-date">May 28, 2026</span>
+        <h3>Term 3 Admissions Now Open for 2026</h3>
+        <p>We are accepting applications for Baby Class through Primary 7 for the September intake. Limited spaces remain.</p>
+        <span class="news-readmore">Read more →</span>
+      </div>
+    </a>
+      
+    <a href="article.html?id=3" class="news-card" data-category="facilities">
+      <div class="news-thumb gb3">
+                <img src="coputer-lab.jpg" alt="ict-lab">
+
+        <span class="news-tag">Facilities</span></div>
+      <div class="news-body">
+        <span class="news-date">May 15, 2026</span>
+        <h3>New Computer Lab Officially Opened</h3>
+        <p>20 new computers and high-speed internet are now available, giving every pupil hands-on ICT experience.</p>
+        <span class="news-readmore">Read more →</span>
+      </div>
+    </a>
+
+    <a href="article.html?id=4" class="news-card" data-category="events">
+      <div class="news-thumb gb4">
+                <img src="pt-meeting.jpg" alt="pt-meeting">
+
+        <span class="news-tag">Events</span></div>
+      <div class="news-body">
+        <span class="news-date">April 30, 2026</span>
+        <h3>Annual Parents' Day Set for July 2026</h3>
+        <p>Join us for a day of performances, exhibitions, and a chance to meet your child's teachers face-to-face.</p>
+        <span class="news-readmore">Read more →</span>
+      </div>
+    </a>
+
+    <a href="article.html?id=5" class="news-card" data-category="achievements">
+      <div class="news-thumb gb5">
+                <img src="sports.jpg" alt="sports">
+
+        <span class="news-tag">Achievements</span></div>
+      <div class="news-body">
+        <span class="news-date">April 18, 2026</span>
+        <h3>School Football Team Reaches Zonal Finals</h3>
+        <p>Our U-12 football team has qualified for the Wakiso zonal finals after a thrilling 3-1 win in the semis.</p>
+        <span class="news-readmore">Read more →</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+        <div style="width:40px;height:40px;background:linear-gradient(135deg,var(--red),var(--blue-mid));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:white;">E</div>
+        <div>
+          <strong style="color:white;font-size:15px;">Entebbe Academy</strong><br>
+          <span style="font-size:11px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;">Est. 2005</span>
+        </div>
+      </div>
+      <p>Nurturing minds and shaping futures in the heart of Entebbe. Quality primary education from Baby Class to P.7.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">t</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="https://wa.me/256751906055" class="social-btn">w</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="news.html">News &amp; Articles</a></li>
+        <li><a href="admission.html">Apply Now</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Programmes</h4>
+      <ul>
+        <li><a href="about.html">Baby Class &amp; Nursery</a></li>
+        <li><a href="about.html">Lower Primary (P.1–P.3)</a></li>
+        <li><a href="about.html">Upper Primary (P.4–P.7)</a></li>
+        <li><a href="about.html">Boarding Section</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Contact Us</h4>
+      <p>📍 Kampala Road, Entebbe<br>Wakiso District, Uganda</p>
+      <p>📞 0751 906 055</p>
+      <p>✉️ info@entebbeacademy.ug</p>
+      <p>🕗 Mon–Fri: 7:30am – 5:00pm</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Entebbe Academy. All rights reserved.</span>
+    <span>Designed by Best Sites Ug </span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="whatsapp-float">
+  <div class="wa-bubble" id="waBubble">💬 Chat with us on WhatsApp!</div>
+  <div style="position:relative;">
+    <div class="wa-pulse"></div>
+    <a href="https://wa.me/256751906055?text=Hello!%20I'd%20like%20to%20inquire%20about%20Entebbe%20Academy."
+       class="wa-btn"
+       target="_blank"
+       aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="30" height="30">
+        <path fill="white" d="M4.868 43.303l2.694-9.835a18.97 18.97 0 01-2.54-9.52C5.027 13.616 13.679 5 24.493 5c5.275.002 10.228 2.055 13.946 5.78a19.566 19.566 0 015.768 13.93C44.202 35.126 35.55 43.742 24.736 43.742c-3.154 0-6.249-.79-8.987-2.292L4.868 43.303zm10.47-6.044l.573.34a15.76 15.76 0 008.005 2.18h.007c8.685 0 15.754-7.029 15.757-15.68a15.624 15.624 0 00-4.609-11.14 15.678 15.678 0 00-11.148-4.614c-8.692 0-15.76 7.028-15.763 15.676a15.655 15.655 0 002.376 8.34l.37.589-1.57 5.73 5.002-1.421z"/>
+        <path fill="white" d="M19.095 15.518c-.385-.855-.79-.872-1.155-.888-.298-.014-.641-.013-.984-.013-.342 0-.898.129-1.368.641-.471.514-1.795 1.754-1.795 4.277s1.837 4.963 2.094 5.306c.257.342 3.576 5.707 8.81 7.776 4.357 1.718 5.243 1.376 6.19 1.29.944-.086 3.047-1.245 3.474-2.447.427-1.2.427-2.23.299-2.446-.128-.214-.47-.343-.983-.6-.513-.257-3.047-1.503-3.518-1.674-.47-.171-.812-.257-1.155.257-.342.514-1.324 1.674-1.624 2.017-.3.344-.599.386-1.112.129-.513-.257-2.165-.798-4.127-2.547-1.525-1.36-2.554-3.04-2.854-3.555-.3-.514-.032-.792.225-1.048.231-.23.514-.6.771-.9.257-.3.342-.514.514-.857.171-.342.086-.643-.043-.9-.128-.257-1.12-2.8-1.559-3.817z"/>
+      </svg>
+    </a>
+  </div>
+</div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<script src="script.js"></script>
+<script>
+  // News filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const newsCards = document.querySelectorAll('.news-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+
+      newsCards.forEach(card => {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
