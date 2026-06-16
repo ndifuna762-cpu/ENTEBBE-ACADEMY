@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Article — Entebbe Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  #article-main { background: white; }
+
+  .article-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .article-tag {
+    display: inline-block;
+    background: var(--red-light);
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 5px 16px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+
+  .article-title {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--blue);
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+
+  .article-meta {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+  }
+
+  .article-meta span { display: flex; align-items: center; gap: 6px; }
+
+  .article-thumb {
+    width: 100%;
+    height: 320px;
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4.5rem;
+    color: white;
+    margin-bottom: 36px;
+    overflow: hidden;
+  }
+
+  .article-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+  .article-body { font-size: 16px; line-height: 1.85; color: var(--text); }
+  .article-body p { margin-bottom: 20px; }
+  .article-body h3 { font-size: 1.3rem; color: var(--blue); margin: 30px 0 14px; }
+  .article-body ul { margin: 0 0 20px 22px; }
+  .article-body li { margin-bottom: 8px; line-height: 1.7; }
+  .article-body blockquote {
+    border-left: 4px solid var(--red);
+    background: var(--off-white);
+    padding: 16px 22px;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: var(--muted);
+    margin: 26px 0;
+  }
+
+  /* Action bar */
+  .article-actions {
+    display: flex;
+    gap: 12px;
+    margin: 36px 0;
+    padding: 20px;
+    background: var(--off-white);
+    border-radius: var(--radius);
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .action-left { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1.5px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .action-btn:hover { border-color: var(--red); color: var(--red); }
+  .action-btn.primary { background: var(--red); color: white; border-color: var(--red); }
+  .action-btn.primary:hover { background: var(--red-dark); color: white; }
+
+  /* Share-back note */
+  .article-share-note { font-size: 13px; color: var(--muted); }
+
+  /* Related articles */
+  #related { background: var(--off-white); }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .related-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.3s;
+  }
+
+  .related-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+  .related-thumb {
+    height: 100px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    color: white;
+    overflow: hidden;
+  }
+
+  .related-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .related-card h4 { font-size: 13px; padding: 14px; color: var(--blue); line-height: 1.4; font-family: 'DM Sans', sans-serif; font-weight: 600; }
+
+  .gb1 { background: linear-gradient(135deg, #1A3A6B, #2563EB); }
+  .gb2 { background: linear-gradient(135deg, #C0392B, #E74C3C); }
+  .gb3 { background: linear-gradient(135deg, #16A085, #1ABC9C); }
+  .gb4 { background: linear-gradient(135deg, #8E44AD, #9B59B6); }
+  .gb5 { background: linear-gradient(135deg, #E67E22, #F39C12); }
+  .gb6 { background: linear-gradient(135deg, #2C3E50, #34495E); }
+
+  @media (max-width: 768px) {
+    .article-thumb { height: 220px; font-size: 3rem; }
+    .related-grid { grid-template-columns: 1fr; }
+    .article-actions { flex-direction: column; align-items: stretch; }
+    .article-share-note { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="index.html" class="logo">
+    <div class="logo-icon">E</div>
+    <div class="logo-text">
+      <strong>Entebbe Academy</strong>
+      <span>Nurturing Minds, Shaping Futures</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="news.html" class="active">News &amp; Articles</a></li>
+    <li><a href="admission.html" class="nav-cta">Apply Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMenu()">Home</a>
+  <a href="about.html" onclick="closeMenu()">About</a>
+  <a href="news.html" onclick="closeMenu()">News &amp; Articles</a>
+  <a href="admission.html" onclick="closeMenu()" style="color: var(--red); font-weight: 600;">Apply Now</a>
+</div>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <div class="breadcrumb"><a href="index.html">Home</a> / <a href="news.html">News &amp; Articles</a> / Article</div>
+  <h1>School News</h1>
+  <p>Read the full story below</p>
+</header>
+
+<!-- ARTICLE -->
+<section id="article-main">
+  <div class="article-wrap fade-in">
+    <span class="article-tag" id="articleTag">Achievements</span>
+    <h1 class="article-title" id="articleTitle">Loading article...</h1>
+    <div class="article-meta">
+      <span>📅 <span id="articleDate">—</span></span>
+      <span>✍️ By Entebbe Academy Communications</span>
+      <span>⏱ <span id="articleReadTime">2 min read</span></span>
+    </div>
+    <div class="article-thumb gb1" id="articleThumb">🏆</div>
+    <div class="article-body" id="articleBody">
+      <p>Loading...</p>
+    </div>
+
+    <div class="article-actions">
+      <div class="action-left">
+        <button class="action-btn primary" onclick="downloadArticle()">⬇ Download Article (.txt)</button>
+        <button class="action-btn" onclick="printArticle()">🖨 Print</button>
+        <a class="action-btn" id="waShareBtn" href="#" target="_blank">💬 Share on WhatsApp</a>
+      </div>
+      <span class="article-share-note">Need help with admissions? <a href="admission.html" style="color:var(--red); font-weight:600;">Apply here →</a></span>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED -->
+<section id="related">
+  <div class="section-header fade-in" style="text-align:center; max-width:600px; margin:0 auto 40px;">
+    <span class="section-label">Keep Reading</span>
+    <h2 class="section-title">More News</h2>
+  </div>
+  <div class="related-grid fade-in" id="relatedGrid">
+    <!-- populated by JS -->
+  </div>
+  <div style="text-align:center; margin-top:36px;">
+    <a href="news.html" class="btn-outline-dark">View All News &amp; Articles</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+        <div style="width:40px;height:40px;background:linear-gradient(135deg,var(--red),var(--blue-mid));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:white;">E</div>
+        <div>
+          <strong style="color:white;font-size:15px;">Entebbe Academy</strong><br>
+          <span style="font-size:11px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;">Est. 2005</span>
+        </div>
+      </div>
+      <p>Nurturing minds and shaping futures in the heart of Entebbe. Quality primary education from Baby Class to P.7.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">t</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="https://wa.me/256751906055" class="social-btn">w</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="news.html">News &amp; Articles</a></li>
+        <li><a href="admission.html">Apply Now</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Programmes</h4>
+      <ul>
+        <li><a href="about.html">Baby Class &amp; Nursery</a></li>
+        <li><a href="about.html">Lower Primary (P.1–P.3)</a></li>
+        <li><a href="about.html">Upper Primary (P.4–P.7)</a></li>
+        <li><a href="about.html">Boarding Section</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Contact Us</h4>
+      <p>📍 Kampala Road, Entebbe<br>Wakiso District, Uganda</p>
+      <p>📞 0751 906 055</p>
+      <p>✉️ info@entebbeacademy.ug</p>
+      <p>🕗 Mon–Fri: 7:30am – 5:00pm</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Entebbe Academy. All rights reserved.</span>
+    <span>Designed By Best sites Ug</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="whatsapp-float">
+  <div class="wa-bubble" id="waBubble">💬 Chat with us on WhatsApp!</div>
+  <div style="position:relative;">
+    <div class="wa-pulse"></div>
+    <a href="https://wa.me/256751906055?text=Hello!%20I'd%20like%20to%20inquire%20about%20Entebbe%20Academy."
+       class="wa-btn"
+       target="_blank"
+       aria-label="Chat on WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="30" height="30">
+        <path fill="white" d="M4.868 43.303l2.694-9.835a18.97 18.97 0 01-2.54-9.52C5.027 13.616 13.679 5 24.493 5c5.275.002 10.228 2.055 13.946 5.78a19.566 19.566 0 015.768 13.93C44.202 35.126 35.55 43.742 24.736 43.742c-3.154 0-6.249-.79-8.987-2.292L4.868 43.303zm10.47-6.044l.573.34a15.76 15.76 0 008.005 2.18h.007c8.685 0 15.754-7.029 15.757-15.68a15.624 15.624 0 00-4.609-11.14 15.678 15.678 0 00-11.148-4.614c-8.692 0-15.76 7.028-15.763 15.676a15.655 15.655 0 002.376 8.34l.37.589-1.57 5.73 5.002-1.421z"/>
+        <path fill="white" d="M19.095 15.518c-.385-.855-.79-.872-1.155-.888-.298-.014-.641-.013-.984-.013-.342 0-.898.129-1.368.641-.471.514-1.795 1.754-1.795 4.277s1.837 4.963 2.094 5.306c.257.342 3.576 5.707 8.81 7.776 4.357 1.718 5.243 1.376 6.19 1.29.944-.086 3.047-1.245 3.474-2.447.427-1.2.427-2.23.299-2.446-.128-.214-.47-.343-.983-.6-.513-.257-3.047-1.503-3.518-1.674-.47-.171-.812-.257-1.155.257-.342.514-1.324 1.674-1.624 2.017-.3.344-.599.386-1.112.129-.513-.257-2.165-.798-4.127-2.547-1.525-1.36-2.554-3.04-2.854-3.555-.3-.514-.032-.792.225-1.048.231-.23.514-.6.771-.9.257-.3.342-.514.514-.857.171-.342.086-.643-.043-.9-.128-.257-1.12-2.8-1.559-3.817z"/>
+      </svg>
+    </a>
+  </div>
+</div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<script src="script.js"></script>
+<script>
+  /* ============================================
+     ARTICLE DATA — edit/add articles here
+     ============================================ */
+  const ARTICLES = {
+    "1": {
+      tag: "Achievements",
+      thumbClass: "gb1",
+      thumbIcon: "🏆",
+      thumbImage: "mdd.jpg",
+      title: "Entebbe Academy Wins Wakiso District Music Festival",
+      date: "June 5, 2026",
+      readTime: "3 min read",
+      body: `
+        <p>Entebbe Academy is proud to announce a historic win at the 2026 Wakiso District Music, Dance and Drama Festival, held at Entebbe Town Council grounds last week. Our pupils brought home an incredible 4 gold medals, the school's best performance to date.</p>
+        <h3>A Team Effort</h3>
+        <p>Over 60 pupils from Primary 3 to Primary 7 took part in months of rehearsals under the guidance of our Music, Dance and Drama (MDD) coordinator, Mr. Ssali. Categories where Entebbe Academy excelled included traditional dance, choral verse, and solo singing.</p>
+        <blockquote>"This win is a reflection of the hard work and discipline our pupils have shown over the past term. We are incredibly proud of every participant." — Mrs. Grace Nankya, Head Teacher</blockquote>
+        <h3>What's Next</h3>
+        <p>The winning groups will now proceed to represent Wakiso District at the regional finals later this year. The school will be organising a send-off ceremony for the team, with details to be shared via our news page and WhatsApp updates.</p>
+        <p>We thank all parents, staff and pupils for their continued support of our co-curricular programmes!</p>
+      `
+    },
+    "2": {
+      tag: "Admissions",
+      thumbClass: "gb2",
+      thumbIcon: "📢",
+      thumbImage: "lib.jpg",
+      title: "Term 3 Admissions Now Open for 2026",
+      date: "May 28, 2026",
+      readTime: "2 min read",
+      body: `
+        <p>Entebbe Academy is now accepting applications for the Term 3, 2026 intake. We welcome new pupils from Baby Class through Primary 7, with limited spaces available across all levels.</p>
+        <h3>How to Apply</h3>
+        <ul>
+          <li>Visit our <a href="admission.html" style="color:var(--red); font-weight:600;">Admission page</a> and fill out the online application form</li>
+          <li>Our admissions team will contact you within 48 hours to schedule an assessment</li>
+          <li>Bring your child's birth certificate and previous school report (if applicable) on assessment day</li>
+        </ul>
+        <h3>Why Apply Now?</h3>
+        <p>Spaces fill up quickly, especially for Primary 1 and Primary 5 classes. Early applicants also benefit from priority placement and an early-bird discount on the first term's fees.</p>
+        <blockquote>"We encourage parents to apply early to secure their child's place. Our team is ready to guide you through every step." — Admissions Office</blockquote>
+        <p>For any questions, reach out to us directly on WhatsApp using the chat button on this page, or call 0751 906 055.</p>
+      `
+    },
+    "3": {
+      tag: "Facilities",
+      thumbClass: "gb3",
+      thumbIcon: "💻",
+      thumbImage: "coputer-lab.jpg",
+      title: "New Computer Lab Officially Opened",
+      date: "May 15, 2026",
+      readTime: "2 min read",
+      body: `
+        <p>Entebbe Academy has officially opened its brand-new computer laboratory, equipped with 20 modern desktop computers and reliable high-speed internet access.</p>
+        <h3>Boosting Digital Skills</h3>
+        <p>The new lab allows pupils from Primary 1 to Primary 7 to receive hands-on computer lessons as part of the regular timetable. Topics covered include basic computer operations, typing skills, and introductory coding for upper primary pupils.</p>
+        <blockquote>"In today's world, digital literacy is no longer optional. This lab gives our pupils a head start that many schools in the region simply don't offer." — Mr. Joseph Mukasa, Deputy Head Teacher</blockquote>
+        <h3>Open for Visits</h3>
+        <p>Prospective parents are welcome to tour the new facility during our weekly open days, held every Friday afternoon. Contact the school office to arrange a visit.</p>
+      `
+    },
+    "4": {
+      tag: "Events",
+      thumbClass: "gb4",
+      thumbIcon: "🎭",
+      thumbImage: 'mdd.jpg',
+      title: "Annual Parents' Day Set for July 2026",
+      date: "April 30, 2026",
+      readTime: "2 min read",
+      body: `
+        <p>Mark your calendars! Entebbe Academy's Annual Parents' Day will take place on the third Saturday of July 2026, starting at 9:00 AM on the main school grounds.</p>
+        <h3>What to Expect</h3>
+        <ul>
+          <li>Performances by our Music, Dance and Drama team</li>
+          <li>Exhibition of pupils' classwork and projects from each class</li>
+          <li>One-on-one meetings with class teachers to discuss your child's progress</li>
+          <li>A tour of our new computer lab and library</li>
+          <li>Refreshments provided for all visiting families</li>
+        </ul>
+        <p>This is a wonderful opportunity for parents and guardians to connect with teachers, see the school environment up close, and celebrate our pupils' achievements together.</p>
+        <blockquote>"Parents' Day is one of our favourite events of the year — it brings our whole school community together." — Mrs. Grace Nankya, Head Teacher</blockquote>
+        <p>Further details, including the full programme, will be shared closer to the date via SMS and WhatsApp.</p>
+      `
+    },
+    "5": {
+      tag: "Achievements",
+      thumbClass: "gb5",
+      thumbIcon: "⚽",
+      thumbImage: 'sports.jpg',
+      title: "School Football Team Reaches Zonal Finals",
+      date: "April 18, 2026",
+      readTime: "2 min read",
+      body: `
+        <p>Our Under-12 football team has qualified for the Wakiso zonal finals after a thrilling 3-1 victory in the semi-final match played at Entebbe Secondary School grounds.</p>
+        <h3>Match Highlights</h3>
+        <p>The team showed great determination, coming back from a 1-0 deficit at half-time to score three unanswered goals in the second half. Captain and striker, P.6 pupil Brian Ochieng, scored a hat-trick to seal the win.</p>
+        <blockquote>"The boys showed incredible spirit. This is a proud moment for the whole school." — Coach Daniel Wasswa</blockquote>
+        <h3>Next Steps</h3>
+        <p>The zonal final is scheduled for early May 2026. The school will be organising transport for parents who wish to attend and cheer on our team. Details will be communicated via the school notice board and WhatsApp updates.</p>
+      `
+    },
+    "6": {
+      tag: "Events",
+      thumbClass: "gb6",
+      thumbIcon: "📖",
+      thumbImage: null,
+      title: "World Book Day Celebrations a Huge Success",
+      date: "April 2, 2026",
+      readTime: "2 min read",
+      body: `
+        <p>Entebbe Academy marked World Book Day with a colourful celebration of reading and storytelling across all classes.</p>
+        <h3>Dress as Your Favourite Character</h3>
+        <p>Pupils arrived dressed as characters from their favourite storybooks, ranging from local folktales to international classics. The creativity on display delighted both teachers and visiting parents.</p>
+        <h3>Reading Competitions</h3>
+        <p>Each class held reading competitions, with winners receiving new storybooks donated by our partner organisations. The library also launched a new "Reading Champion" board to recognise pupils who read the most books each term.</p>
+        <blockquote>"Our goal is to instil a lifelong love of reading in every pupil. Days like this make learning fun and memorable." — Library Coordinator</blockquote>
+        <p>We thank all parents who helped with costumes and look forward to making this an annual tradition!</p>
+      `
+    }
+  };
+
+  // Get article ID from URL
+  const params = new URLSearchParams(window.location.search);
+  const articleId = params.get('id') || '1';
+  const article = ARTICLES[articleId] || ARTICLES['1'];
+
+  // Populate page
+  document.getElementById('pageTitle').textContent = article.title + ' — Entebbe Academy';
+  document.getElementById('articleTag').textContent = article.tag;
+  document.getElementById('articleTitle').textContent = article.title;
+  document.getElementById('articleDate').textContent = article.date;
+  document.getElementById('articleReadTime').textContent = article.readTime;
+  document.getElementById('articleBody').innerHTML = article.body;
+
+  const thumb = document.getElementById('articleThumb');
+  if (article.thumbImage) {
+    thumb.innerHTML = `<img src="${article.thumbImage}" alt="${article.title}">`;
+    thumb.className = 'article-thumb';
+  } else {
+    thumb.textContent = article.thumbIcon;
+    thumb.className = 'article-thumb ' + article.thumbClass;
+  }
+
+  // WhatsApp share link
+  const shareText = encodeURIComponent(`Check out this news from Entebbe Academy: "${article.title}" — ${window.location.href}`);
+  document.getElementById('waShareBtn').href = `https://wa.me/?text=${shareText}`;
+
+  // Download article as .txt
+  function downloadArticle() {
+    const plainText = article.body.replace(/<[^>]+>/g, '').replace(/\n\s*\n/g, '\n\n').trim();
+    const content = `${article.title}\n${article.date} | ${article.tag}\n\n${plainText}\n\n— Entebbe Academy, Kampala Road, Entebbe\nPhone: 0751 906 055`;
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = article.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 50) + '.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // Print article
+  function printArticle() {
+    window.print();
+  }
+
+  // Related articles (everything except current)
+  const relatedGrid = document.getElementById('relatedGrid');
+  const ids = Object.keys(ARTICLES).filter(id => id !== articleId).slice(0, 3);
+  ids.forEach(id => {
+    const a = ARTICLES[id];
+    const card = document.createElement('a');
+    card.href = `article.html?id=${id}`;
+    card.className = 'related-card';
+    const thumbHtml = a.thumbImage
+      ? `<img src="${a.thumbImage}" alt="${a.title}">`
+      : a.thumbIcon;
+    card.innerHTML = `
+      <div class="related-thumb ${a.thumbImage ? '' : a.thumbClass}">${thumbHtml}</div>
+      <h4>${a.title}</h4>
+    `;
+    relatedGrid.appendChild(card);
+  });
+</script>
+</body>
+</html>
