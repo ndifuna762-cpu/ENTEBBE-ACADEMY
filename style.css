@@ -416,22 +416,11 @@ background-image: url('');}
 .modal-close:hover { background: var(--red-light); color: var(--red); }
 
 .modal-box .modal-icon {
-  width: 90px; height: 90px;
+  width: 70px; height: 70px;
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   font-size: 2rem;
   margin-bottom: 16px;
-  overflow: hidden;
-  background: var(--off-white);
-  border: 4px solid white;
-  box-shadow: var(--shadow);
-}
-
-.modal-box .modal-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
 }
 
 .modal-box h3 { font-size: 1.4rem; color: var(--blue); margin-bottom: 10px; }
@@ -493,12 +482,12 @@ footer {
   position: fixed;
   bottom: 28px;
   right: 28px;
-  z-index: 9999;
+  z-index: 99999;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 10px;
-   
+  touch-action: manipulation;
 }
 
 .wa-bubble {
@@ -523,11 +512,13 @@ footer {
   width: 58px; height: 58px;
   background: #25D366;
   border-radius: 50%;
-   z-index: 2;
   display: flex; align-items: center; justify-content: center;
   text-decoration: none;
   box-shadow: 0 6px 24px rgba(37,211,102,0.45);
   transition: all 0.25s;
+  position: relative;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .wa-btn:hover { transform: scale(1.08); box-shadow: 0 8px 30px rgba(37,211,102,0.6); }
@@ -539,7 +530,8 @@ footer {
   background: #25D366;
   opacity: 0.4;
   animation: pulse 2s ease-out infinite;
-   pointer-events: none;
+  pointer-events: none;
+  z-index: 1;
 }
 
 @keyframes pulse {
@@ -643,7 +635,7 @@ footer {
 
     object-fit:cover;
 
-    border-radius:20%;
+    border-radius:50%;
 
     transition:.4s ease;
 }
